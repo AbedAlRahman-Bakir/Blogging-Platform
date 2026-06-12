@@ -1,0 +1,250 @@
+{% extends "base.html" %}{% block title %}Blogs Page {% endblock %} {% block
+content %}
+<!-- Start header section -->
+<header class="text-center p-5 bg-light border-bottom position-relative">
+  <button
+    type="button"
+    class="logout fw-bold btn btn-primary position-absolute top-0 end-0"
+  >
+    <a href="{{url_for('auth.logout')}}" class="text-decoration-none text-light"
+      >Logout</a
+    >
+  </button>
+  <div class="text mx-auto">
+    <h1 class="title fw-bold mb-3">Personal Blog</h1>
+    <h5 class="subtitle text-black-50 mb-5">
+      Share your thoughts, experiences, and insights with the world through
+      beautiful blog posts.
+    </h5>
+  </div>
+  <div
+    class="post-controls d-flex align-items-center justify-content-between mx-auto"
+  >
+    <div class="form-group position-relative">
+      <i class="fa-solid fa-magnifying-glass position-absolute"></i>
+      <input
+        type="text"
+        placeholder="Enter the search term..."
+        class="form-control ps-5 search-input"
+      />
+    </div>
+    <button
+      type="button"
+      class="btn btn-primary fw-bold"
+      data-bs-toggle="modal"
+      data-bs-target="#newPostModal"
+    >
+      + New Post
+    </button>
+  </div>
+</header>
+<!-- End header section -->
+
+<!-- Start New Blog Modal -->
+<div
+  class="modal fade"
+  id="newPostModal"
+  tabindex="-1"
+  aria-labelledby="newPostModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content p-2">
+      <form id="newPostForm" class="needs-validation" novalidate>
+        <div
+          class="modal-header d-flex align-items-center justify-content-between"
+        >
+          <h3>Create New Blog Post</h3>
+          <button
+            class="btn p-1 rounded-pill close-btn"
+            data-bs-dismiss="modal"
+          >
+            X
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="new-title" class="d-block mb-2 fw-bold">Title</label>
+            <input
+              type="text"
+              id="new-title"
+              placeholder="Enter blog post title..."
+              class="form-control w-100"
+              required
+            />
+            <div class="invalid-feedback mb-4">Title is required</div>
+          </div>
+          <div class="form-group">
+            <label for="new-tag" class="d-block mb-2 fw-bold">Tags</label>
+            <input
+              type="text"
+              id="new-tag"
+              placeholder="comma separated tags e.g: tech, life..."
+              class="form-control w-100"
+              required
+            />
+            <div class="invalid-feedback mb-4">Tags are required</div>
+          </div>
+          <div class="form-group">
+            <label for="new-category" class="d-block mb-2 fw-bold"
+              >Category</label
+            >
+            <input
+              type="text"
+              id="new-category"
+              placeholder="Specify Category..."
+              class="form-control w-100"
+              required
+            />
+            <div class="invalid-feedback mb-4">Category is required</div>
+          </div>
+          <div class="form-group">
+            <label for="new-content" class="d-block mb-2 fw-bold"
+              >Content</label
+            >
+            <textarea
+              class="form-control w-100"
+              rows="10"
+              id="new-content"
+              placeholder="Write your blog post content here..."
+              required
+            ></textarea>
+            <div class="invalid-feedback mb-4">Content is required</div>
+          </div>
+        </div>
+        <div class="modal-footer d-flex justify-content-between">
+          <button type="submit" class="btn btn-primary w-75 fs-5">
+            Create Post
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary fs-5"
+            data-bs-dismiss="modal"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- End New Blog Modal -->
+
+<!-- Start Edit Blog Modal -->
+<div
+  class="modal fade"
+  id="editPostModal"
+  tabindex="-1"
+  aria-labelledby="editPostModalLabel"
+  aria-hidden="true"
+>
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content p-2">
+      <form id="editPostForm">
+        <div
+          class="modal-header d-flex align-items-center justify-content-between"
+        >
+          <h3>Edit Blog Post</h3>
+          <button
+            class="btn p-1 rounded-pill close-btn"
+            data-bs-dismiss="modal"
+          >
+            X
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="edit-title" class="d-block mb-2 fw-bold">Title</label>
+            <input
+              type="text"
+              id="edit-title"
+              class="form-control w-100 mb-4"
+            />
+          </div>
+          <div class="form-group">
+            <label for="edit-tag" class="d-block mb-2 fw-bold">Tags</label>
+            <input type="text" id="edit-tag" class="form-control w-100 mb-4" />
+          </div>
+          <div class="form-group">
+            <label for="edit-category" class="d-block mb-2 fw-bold"
+              >Category</label
+            >
+            <input
+              type="text"
+              id="edit-category"
+              class="form-control w-100 mb-4"
+            />
+          </div>
+          <div class="form-group">
+            <label for="edit-content" class="d-block mb-2 fw-bold"
+              >Content</label
+            >
+            <textarea
+              class="form-control w-100 mb-4"
+              rows="10"
+              id="edit-content"
+            ></textarea>
+          </div>
+        </div>
+        <div class="modal-footer d-flex justify-content-between">
+          <button type="submit" class="btn btn-primary w-75 fs-5">
+            Update Post
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary fs-5"
+            data-bs-dismiss="modal"
+          >
+            Cancel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<!-- End Edit Blog Modal -->
+
+<!-- Start blog posts section -->
+<section class="">
+  <div class="container pt-5 pb-5">
+    <div class="row g-4">
+      {% for blog in blogs %}
+      <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100 p-4" data-id="{{ blog.id }}">
+          <div
+            class="card-head d-flex align-items-start justify-content-between"
+          >
+            <div class="card-title w-75">
+              <h5>{{ blog.title[:50] }}...</h5>
+            </div>
+            <div class="icons">
+              <i
+                class="fa-solid fa-pen-to-square me-2 edit-btn"
+                data-bs-toggle="modal"
+                data-bs-target="#editPostModal"
+                data-id="{{ blog.id }}"
+                data-title="{{ blog.title }}"
+                data-tag="{{ blog.tags | join(', ') }}"
+                data-category="{{ blog.category }}"
+                data-content="{{ blog.content }}"
+              ></i>
+              <i class="fa-solid fa-trash me-2" data-id="{{ blog.id }}"></i>
+            </div>
+          </div>
+          <div class="card-description">
+            <p>{{ blog.content[:100]}}...</p>
+          </div>
+          <div class="card-foot">
+            <i class="fa-solid fa-user me-1"></i>
+            <span>John Doe</span>
+            <i class="fa-solid fa-calendar ms-3 me-1"></i>
+            <span>{{ blog.created_at.strftime("%d%m%Y") }}</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- End blog posts section -->
+{% endblock %}

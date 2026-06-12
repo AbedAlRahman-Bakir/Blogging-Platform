@@ -1,0 +1,15 @@
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container .form-container{
+        width: 80% !important;
+    }
+}
+@media (max-width: 480px) {
+    .container .form-container{
+        width: 100% !important;
+    }
+    
+}

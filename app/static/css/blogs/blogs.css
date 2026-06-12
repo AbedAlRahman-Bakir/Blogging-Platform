@@ -1,0 +1,139 @@
+/* Header styling  */
+header .logout {
+  top: 20px !important;
+  right: 20px !important;
+  height: 50px;
+  padding: 0 20px;
+}
+header .text {
+  width: 600px;
+}
+header .title {
+  font-size: 50px;
+}
+header .subtitle {
+  font-weight: normal !important;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
+}
+header .post-controls {
+  width: 600px;
+}
+header .post-controls .form-group {
+  width: 75%;
+}
+header .post-controls .form-group i {
+  float: left;
+  left: 15px;
+  top: 37%;
+  color: #9c9797;
+  cursor: pointer;
+}
+header .post-controls .form-group input {
+  height: 50px;
+}
+header .post-controls input:focus {
+  border-color: #0d6efd;
+}
+header .post-controls input::placeholder {
+  color: #9c9797;
+}
+header .post-controls button {
+  height: 50px;
+  padding: 0 20px;
+}
+
+/* Blogs grid styling */
+section .card {
+  border-color: #80808036;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+section .card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* gray shadow */
+  transform: translateY(-5px); /* slight lift */
+  border-color: #0d6efd;
+  cursor: pointer;
+}
+.card:hover .card-title h5 {
+  color: #0d6efd;
+}
+
+.card .icons {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+}
+.card .icons i {
+  cursor: pointer;
+  padding: 5px;
+}
+.card:hover .icons .fa-trash {
+  color: red;
+}
+.edit-btn:hover {
+  background-color: #0d6efd;
+  color: white;
+}
+.fa-trash:hover {
+  padding: 4px;
+  background-color: #0d6efd;
+}
+.card:hover .icons {
+  opacity: 1; /* fade in */
+  visibility: visible;
+}
+section .card-description,
+section .card-foot {
+  color: #9c9797;
+}
+
+/* New Post Modal Styling */
+.modal-header .close-btn:hover {
+  background-color: #0d6efd;
+  color: white;
+  padding-left: 10px !important;
+  padding-right: 10px !important;
+}
+.modal-footer .btn-secondary {
+  width: 22% !important;
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .modal-footer .btn-secondary {
+    width: 20% !important;
+  }
+}
+@media (max-width: 767px) {
+  header .text {
+    width: 90%;
+  }
+  header .post-controls {
+    width: 90%;
+  }
+}
+@media (max-width: 700px) {
+  .container {
+    padding: 30px !important;
+  }
+  header .text {
+    width: 100%;
+  }
+  header .post-controls {
+    flex-direction: column !important;
+  }
+  header .post-controls .form-group {
+    margin-bottom: 20px;
+    width: 100%;
+  }
+  header .post-controls button {
+    width: 100%;
+    font-size: 18px !important;
+  }
+}
+@media (max-width: 576px) {
+  header .title {
+    font-size: 40px;
+  }
+}
